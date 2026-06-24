@@ -11,7 +11,14 @@ import { theme } from "@stores/theme";
 export default async function registerTheme(config) {
   const { hexToRgb, rgbToHsl, hslToRgb, darkenColor } = useColors;
 
-  let response = await fetchNui("Theme", {}, "vrp");
+  // Falha no callback "Theme" (ausente/erro) não pode quebrar o tema: cai no
+  // fallback de defaults abaixo.
+  let response;
+  try {
+    response = await fetchNui("Theme", {}, "vrp");
+  } catch {
+    response = null;
+  }
 
   if (!response) {
     response = {

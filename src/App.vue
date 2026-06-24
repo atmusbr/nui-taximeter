@@ -1,10 +1,6 @@
 <script setup>
 import { ref, computed, watch, onMounted } from "vue";
-import {
-  useDraggable,
-  useElementBounding,
-  useWindowSize,
-} from "@vueuse/core";
+import { useDraggable, useElementBounding, useWindowSize } from "@vueuse/core";
 import fetchNui from "@utils/fetchNui";
 import registerTheme from "@utils/registerTheme";
 import { theme } from "@stores/theme";
@@ -32,7 +28,8 @@ const tariffClamp = computed(() =>
   [1, 2, 3, 4].includes(tariff.value) ? tariff.value : 1,
 );
 const total = computed(
-  () => distance.value * (tariffs.value[tariffClamp.value - 1] ?? 1) + extras.value,
+  () =>
+    distance.value * (tariffs.value[tariffClamp.value - 1] ?? 1) + extras.value,
 );
 
 const format = (value) => value.toFixed(2).replace(".", ",");
@@ -184,7 +181,9 @@ onMounted(async () => {
         <div
           :class="[
             'flex-1 rounded-md font-digital flex items-center justify-center text-xl border overflow-hidden',
-            grayscale ? 'bg-white/20 border-white/30' : 'bg-main/20 border-main/75',
+            grayscale
+              ? 'bg-white/20 border-white/30'
+              : 'bg-main/20 border-main/75',
           ]"
         >
           {{ format(extras) }}
@@ -197,7 +196,9 @@ onMounted(async () => {
         <div
           :class="[
             'flex-1 rounded-md font-digital flex items-center justify-center text-4xl border overflow-hidden',
-            grayscale ? 'bg-white/20 border-white/30' : 'bg-main/20 border-main/75',
+            grayscale
+              ? 'bg-white/20 border-white/30'
+              : 'bg-main/20 border-main/75',
           ]"
         >
           {{ format(total) }}
@@ -235,7 +236,9 @@ onMounted(async () => {
         <div
           :class="[
             'flex-1 rounded-md font-digital flex items-center justify-center text-xl border overflow-hidden',
-            grayscale ? 'bg-white/20 border-white/30' : 'bg-main/20 border-main/75',
+            grayscale
+              ? 'bg-white/20 border-white/30'
+              : 'bg-main/20 border-main/75',
           ]"
         >
           {{ format(distance) }}
@@ -248,7 +251,9 @@ onMounted(async () => {
         <div
           :class="[
             'flex-1 rounded-md font-digital flex items-center justify-center text-xl border overflow-hidden',
-            grayscale ? 'bg-white/20 border-white/30' : 'bg-main/20 border-main/75',
+            grayscale
+              ? 'bg-white/20 border-white/30'
+              : 'bg-main/20 border-main/75',
           ]"
         >
           {{ tariffClamp }}
