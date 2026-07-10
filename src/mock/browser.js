@@ -11,9 +11,9 @@
 import isBrowser from "@utils/isBrowser";
 
 if (import.meta.env.DEV && isBrowser()) {
-  const THEME_URL = "https://atmusbr.github.io/theme.json";
-  const BACKGROUND_URL = "https://atmusbr.github.io/background-vehicle.jpg";
-  const FAVICON_URL = "https://atmusbr.github.io/favicon.png";
+  const THEME_URL = "https://cdn.atmus.dev.br/theme.json";
+  const BACKGROUND_URL = "https://cdn.atmus.dev.br/background-vehicle.jpg";
+  const FAVICON_URL = "https://cdn.atmus.dev.br/favicon.png";
 
   // 1) Stub do resource name (usado por fetchNui/registerTheme).
   if (typeof window.GetParentResourceName !== "function") {
